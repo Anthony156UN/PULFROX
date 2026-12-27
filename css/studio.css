@@ -281,3 +281,10 @@ footer>div{gap:18px;font-size:.88rem}}
 :is(.handset,.pocket) .composition.burger-preview .arttitle{top:auto;bottom:11%;font-size:13cqw;left:9%}
 :is(.handset,.pocket) .composition.burger-preview .arttitle small{margin-top:4cqw;padding:3cqw 5cqw}
 .service-tile[data-service-card="2"] .service-thumb img{object-fit:contain;background:#fff}
+
+
+/* Menú PDF + QR: original code and mobile menu preview, no PC mockup. */
+.qr-thumbnail{position:absolute;inset:0;background:#ede6f8;display:flex;align-items:center;justify-content:center;gap:8%;padding:6% 10%}
+.qr-thumbnail img{display:block!important;width:42%!important;height:100%!important;object-fit:contain!important;position:static!important;background:white;border-radius:5px;box-shadow:0 4px 10px #38304b24}
+.qr-thumbnail img:nth-child(2){width:37%!important;height:auto!important;aspect-ratio:1!important;image-rendering:pixelated}
+@media(max-width:600px){.service-thumb .qr-thumbnail{gap:4%;padding:8%}.service-thumb .qr-thumbnail img:first-child{width:46%!important}.service-thumb .qr-thumbnail img:nth-child(2){width:46%!important}}

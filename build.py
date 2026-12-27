@@ -29,7 +29,7 @@ demos=[
  ('web','Estudio Horizonte','Web empresarial','Un estudio de interiores reúne sus servicios, proyectos y contacto en un solo recorrido.', 'Página web empresarial','foto-7534216.webp'),
  ('catalogo','Tienda Nube','Catálogo digital','Una colección de productos con filtros, fotos, precios y fichas de detalle.', 'Catálogo digital','foto-7960485.webp'),
  ('basica','Taller Aurora','Web básica','Una página con los servicios del taller y un acceso directo para consultas.', 'Página web básica','foto-3747073.webp'),
- ('menu-qr','Mesa & Sabor','Menú con QR','Una carta en PDF pensada para consultar desde el celular mediante un código QR. Puedes abrirla o descargarla.', 'Menú digital PDF con QR','foto-4748542.webp')]
+ ('menu-qr','PULFROX Burgers','Menú con QR','Prueba nuestra carta PDF de hamburguesas con el QR original y su soporte de mesa listo para imprimir. Ejemplo ficticio.', 'Menú digital PDF con QR','foto-4748542.webp')]
 services=[
 ('web','Web básica','Página web básica','Desde S/200 por creación. Presentación, servicios, horarios, ubicación y contacto por WhatsApp.',4),
 ('case','Web empresarial','Página web empresarial','Desde S/300 por creación. Presentación, servicios, galería y contacto; secciones según alcance.',2),
@@ -38,9 +38,12 @@ services=[
 ('qr','Menú con QR','Menú digital PDF con QR','S/50 pago único (S/25 de adelanto y S/25 al entregar). Menú + carta PDF interactivos: S/70. QR estático y enlace con permisos acordados.',5),
 ('fix','Mantenimiento','Mantenimiento web','A cotizar: actualizaciones de contenido y revisión de funcionamiento en PC y celular.',None)]
 def demo_url(n):return 'demos/ejemplos/burgers/index.html' if n==1 else 'demos/ejemplos/'+demos[n][0]+'.html'
-def demo_image(n):return 'demos/ejemplos/burgers/assets/burger-principal.webp' if n==1 else 'img/demos/'+demos[n][-1]
+def demo_image(n):return 'demos/ejemplos/burgers/assets/burger-principal.webp' if n==1 else 'demos/ejemplos/qr-burgers/PULFROX_QR_CARTA.png' if n==5 else 'img/demos/'+demos[n][-1]
 def tab(n):return '<a href="#servicios" data-tab="'+str(n)+'">'+ic(services[n][0])+'<span>'+services[n][1]+'</span></a>'
+def qr_thumbnail():
+ return '<div class="qr-thumbnail"><img src="demos/ejemplos/qr-burgers/carta-preview.png" alt="" loading="lazy"><img src="demos/ejemplos/qr-burgers/PULFROX_QR_CARTA.png" alt="" loading="lazy"></div>'
 def front(n):
+ if n==5: return qr_thumbnail()
  brand=[mountain+' ALTURA','PULFROX BURGERS','Horizonte','Tienda Nube','Taller Aurora','Mesa &amp; Sabor'][n]
  head=['Explora los<br><em>Andes.</em>','DOBLE<br><em>SABOR.</em>','Espacios<br><em>para vivir.</em>','Encuentra tu<br><em>favorito.</em>','Objetos con<br><em>historia.</em>','Nuestra<br><em>carta.</em>'][n]
  cta=['Ver expediciones','Ver menú','Ver proyectos','Ver productos','Conoce el taller','Abrir menú'][n]
@@ -60,7 +63,7 @@ def info(n):
  icon,short,name,txt,idx=services[n]
  titles={0:'Landing page',1:'Web empresarial',2:'Carta digital web',3:'Catálogo web',4:'Menú PDF + QR',5:'Mantenimiento web'}
  descriptions={0:'<strong>Desde S/200</strong> · Presentación, servicios, horarios, ubicación y WhatsApp.',1:'<strong>Desde S/300</strong> · Presentación, servicios, galería y contacto según alcance.',2:'<strong>Desde S/120</strong> · Platos, fotos, categorías y precios; sin pagos en línea.',3:'<strong>Desde S/150</strong> · Hasta 10 productos, fotos, categorías y consultas por WhatsApp.',4:'<strong>S/50</strong> · Pago único. Menú individual, QR estático (S/25 de adelanto y S/25 al entregar).',5:'Actualizaciones de contenido y revisión de funcionamiento en PC y celular. A cotizar.'}
- thumbnail=f'<div class="service-thumb"><img src="{demo_image(idx)}" alt="" loading="lazy"></div>' if idx is not None else ''
+ thumbnail=f'<div class="service-thumb">{qr_thumbnail()}</div>' if idx==5 else f'<div class="service-thumb"><img src="{demo_image(idx)}" alt="" loading="lazy"></div>' if idx is not None else ''
  cta=quote_link(name,"Cotizar servicio",custom="primary small")
  if n==4: cta=cta.replace('data-mode=""','data-mode="Pago único" data-pdf="simple"')
  return f'''<article class="service-tile {'service-support' if n==5 else ''}" data-service-card="{n}">{thumbnail}<div class="service-tile-body"><h3>{titles[n]}</h3><p>{descriptions[n]}</p><div class="row">{cta}{f'<a href="{demo_url(idx)}" class="textlink">Ver ejemplo</a>' if idx!=None else ''}</div></div></article>'''
@@ -75,9 +78,9 @@ html=f'''<!DOCTYPE html>
 <html lang="es-PE"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#09080d">
 <title>PULFROX Estudio Digital · Diseño web en Perú</title><meta name="description" content="Diseñamos páginas web, cartas y catálogos digitales en Perú. Explora las demos de PULFROX y cotiza tu proyecto.">
-<link rel="canonical" href="https://anthony156un.github.io/FRAYNOX/"><meta property="og:type" content="website"><meta property="og:locale" content="es_PE"><meta property="og:site_name" content="PULFROX Estudio Digital"><meta property="og:title" content="PULFROX Estudio Digital"><meta property="og:description" content="Páginas web, cartas digitales y catálogos para que tu negocio tenga presencia digital."><meta property="og:url" content="https://anthony156un.github.io/FRAYNOX/"><meta property="og:image" content="https://anthony156un.github.io/FRAYNOX/assets/mascot/pulfrox-preview-r4.jpg"><meta property="og:image:secure_url" content="https://anthony156un.github.io/FRAYNOX/assets/mascot/pulfrox-preview-r4.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="675"><meta property="og:image:alt" content="Logotipo de PULFROX: pulpo pixelado morado con ojos blancos"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="PULFROX Estudio Digital"><meta name="twitter:description" content="Páginas web, cartas digitales y catálogos para tu negocio."><meta name="twitter:image" content="https://anthony156un.github.io/FRAYNOX/assets/mascot/pulfrox-preview-r4.jpg"><meta name="twitter:image:alt" content="Pulpo pixelado morado de PULFROX">
+<link rel="canonical" href="https://anthony156un.github.io/PULFROX/"><meta property="og:type" content="website"><meta property="og:locale" content="es_PE"><meta property="og:site_name" content="PULFROX Estudio Digital"><meta property="og:title" content="PULFROX Estudio Digital"><meta property="og:description" content="Páginas web, cartas digitales y catálogos para que tu negocio tenga presencia digital."><meta property="og:url" content="https://anthony156un.github.io/PULFROX/"><meta property="og:image" content="https://anthony156un.github.io/PULFROX/assets/mascot/pulfrox-preview-r4.jpg"><meta property="og:image:secure_url" content="https://anthony156un.github.io/PULFROX/assets/mascot/pulfrox-preview-r4.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="675"><meta property="og:image:alt" content="Logotipo de PULFROX: pulpo pixelado morado con ojos blancos"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="PULFROX Estudio Digital"><meta name="twitter:description" content="Páginas web, cartas digitales y catálogos para tu negocio."><meta name="twitter:image" content="https://anthony156un.github.io/PULFROX/assets/mascot/pulfrox-preview-r4.jpg"><meta name="twitter:image:alt" content="Pulpo pixelado morado de PULFROX">
 <link rel="icon" type="image/svg+xml" sizes="any" href="assets/mascot/pulfrox-favicon-r4.svg"><link rel="preload" as="font" type="font/woff2" href="fonts/dm-sans-latin-wght-normal.woff2" crossorigin><link rel="preload" as="image" href="img/demos/andes.webp">
-<link rel="stylesheet" href="css/studio.css?v=burgers21"><link rel="stylesheet" href="css/campaign.css"><link rel="stylesheet" href="css/refinement.css?v=2"><script defer src="js/campaign.js?v=refinement1"></script><script defer src="js/studio.js?v=3"></script><script defer src="js/portfolio.js"></script>
+<link rel="stylesheet" href="css/studio.css?v=qr-burgers1"><link rel="stylesheet" href="css/campaign.css"><link rel="stylesheet" href="css/refinement.css?v=2"><script defer src="js/campaign.js?v=refinement1"></script><script defer src="js/studio.js?v=3"></script><script defer src="js/portfolio.js"></script>
 </head><body>
 <a class="skip" href="#servicios">Saltar a servicios</a>
 <header><div class="shell top">{logo()}<nav id="nav" aria-label="Principal"><a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#portafolio">Portafolio</a><a href="#planes">Planes</a><a href="#estudio">Nosotros</a></nav><div class="top-actions"><a class="talk" href="#contacto">{ic('chat')}Hablemos</a><button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú">{ic('menu')}{ic('x')}</button></div></div></header>
@@ -159,5 +162,6 @@ html=f'''<!DOCTYPE html>
 <a id="send-gmail" class="btn small secondary" target="_blank" rel="noopener noreferrer">{ic('mail')}Gmail</a><a class="textlink" id="send-mail">Otro correo</a><button class="linkicon" id="copy">{ic('copy')}Copiar</button></div></div></dialog>
 </body></html>'''
 (out/'index.html').write_text(html)
+
 
 

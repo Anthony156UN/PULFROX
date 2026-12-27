@@ -128,6 +128,23 @@ with sync_playwright() as p:
             assert page.locator("#service").input_value()
             assert page.locator("#service").input_value() in unquote(page.locator(".reach .fast").get_attribute("href"))
             page.close()
+        # Approved QR demo: fixed original Drive URL, accessible modal and exact static files.
+        for width in (390,1440):
+            qrpage=browser.new_page(viewport={"width":width,"height":844})
+            assert qrpage.goto(base+"/demos/ejemplos/menu-qr.html").ok
+            assert qrpage.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+            expected="https://drive.google.com/file/d/1YxM5uBVhtOjgwUFRtvLgQGeKKJg-9ciV/view?usp=drivesdk"
+            assert qrpage.locator("a.cta").first.get_attribute("href")==expected
+            qrpage.locator('[data-open="qr"]').click()
+            assert qrpage.locator("#qr").is_visible()
+            assert qrpage.locator("#qr img").evaluate("e=>e.complete && e.naturalWidth>0")
+            qrpage.locator("#qr .close").click()
+            qrpage.locator('[data-open="print"]').click()
+            assert qrpage.locator("#print").is_visible()
+            assert qrpage.locator("#print a").get_attribute("download")=="PULFROX_QR_IMPRIMIBLE_A4.pdf"
+            qrpage.locator("#print .close").click()
+            assert qrpage.locator(".more a[download]").count()==2
+            qrpage.close()
         # Approved Burgers demo: static hero, autonomous reveal, labels and local cart.
         for width in (390,1440):
             page=browser.new_page(viewport={"width":width,"height":844})
@@ -211,4 +228,5 @@ with sync_playwright() as p:
 assert (ROOT/"demos/ejemplos/menu-demo.pdf").read_bytes().startswith(b"%PDF-")
 (out/"results.json").write_text(json.dumps(results,indent=2))
 print(json.dumps(results))
+
 
