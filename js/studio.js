@@ -144,7 +144,7 @@ one('#copy').onclick=async()=>{
 };
 const type=one('#type'),goal=one('#goal'),suggest=one('#suggestion'),example=one('#suggested-demo');
 const needs=[
- [['Mostrar platos con fotos y filtros',2],['Compartir mi carta en PDF',4],['Mostrar horarios, ubicación y contacto',0]],
+ [['Mostrar platos con fotos y filtros',2],['Compartir mi carta en PDF',4],['Mostrar un menú con categorías mediante QR',6],['Mostrar horarios, ubicación y contacto',0]],
  [['Presentar y filtrar mis productos',3],['Dar a conocer mi tienda',0]],
  [['Mostrar servicios y proyectos',1],['Crear una página de presentación',0],['Mostrar un catálogo de productos',3]],
  [['Tener una página de presentación',0],['Organizar mis productos',3],['Presentar varios servicios y proyectos',1]]
@@ -248,7 +248,8 @@ paint();setMode();scrollUpdate();document.fonts.ready.then(queue);
 function pulfroxEstimate(s,m,pdf,count){
  const launch=window.pulfroxLaunch?.estimate(s,m,pdf,count);
  if(launch)return launch;
- if(s==='Menú digital PDF con QR')return (pdf==='double'?'S/70 · menú + carta PDF interactivos, pago único.':'S/50 · S/25 de adelanto y S/25 antes de entregar el PDF limpio; pago único.');
+ if(s==='Menú digital PDF con QR')return 'S/50 · S/25 de adelanto y S/25 antes de entregar el PDF limpio; pago único.';
+ if(s==='Menú interactivo con QR')return 'S/70 · carta web sencilla con categorías y QR estático. Pago único por diseño; alojamiento gratuito sujeto a las condiciones del proveedor.';
  if(!s)return 'Elige un servicio para estimar el costo.';
  if(s==='Página web básica'){
   if(m==='Plan mensual')return 'Landing básica desde S/50/mes; configuración desde S/120. Primer pago S/170; mínimo 4 mensualidades, S/320 total. Año 1 S/720, año 2 S/600. Hosting, .com estándar y mantenimiento básico incluidos.';
@@ -263,19 +264,19 @@ function pulfroxEstimate(s,m,pdf,count){
 }
 const quoteBusiness=one('#quote-business'),quotePdf=one('#quote-pdf'),quoteCount=one('#quote-count'),quoteContent=one('#quote-content'),quoteDomain=one('#quote-domain'),quoteEstimate=one('#quote-estimate');
 function refreshPulfroxQuote(){
- const pdf=service.value==='Menú digital PDF con QR';
- one('#quote-pdf-label').hidden=!pdf;
+ const pdf=service.value==='Menú digital PDF con QR', qrMenu=service.value==='Menú interactivo con QR';
+ one('#quote-pdf-label').hidden=true;
  one('#quote-count-label').hidden=service.value!=='Catálogo digital';
- one('#quote-domain-label').hidden=pdf;
+ one('#quote-domain-label').hidden=pdf||qrMenu;
  const mo=Array.from(mode.options).find(o=>o.value==='Plan mensual');
- if(mo)mo.disabled=pdf;
- if(pdf)mode.value='Pago único';
+ if(mo)mo.disabled=pdf||qrMenu;
+ if(pdf||qrMenu)mode.value='Pago único';
  quoteEstimate.textContent=pulfroxEstimate(service.value,mode.value,quotePdf.value,quoteCount.value);
 }
 window.pulfroxQuoteRefresh=refreshPulfroxQuote;
 window.pulfroxSummary=()=>{
- const pdf=service.value==='Menú digital PDF con QR';
- return [quoteBusiness.value?'Negocio: '+quoteBusiness.value+'.':'',pdf?'Formato: '+quotePdf.options[quotePdf.selectedIndex].text+'.':(service.value==='Catálogo digital'?'Productos: '+quoteCount.options[quoteCount.selectedIndex].text+'.':''),'Contenido: '+quoteContent.value+'.',pdf?'':'Dominio: '+quoteDomain.value+'.','Estimado orientativo: '+quoteEstimate.textContent].filter(Boolean).join('\n');
+ const pdf=service.value==='Menú digital PDF con QR', qrMenu=service.value==='Menú interactivo con QR';
+ return [quoteBusiness.value?'Negocio: '+quoteBusiness.value+'.':'',pdf?'Formato: '+quotePdf.options[quotePdf.selectedIndex].text+'.':(service.value==='Catálogo digital'?'Productos: '+quoteCount.options[quoteCount.selectedIndex].text+'.':''),'Contenido: '+quoteContent.value+'.',(pdf||qrMenu)?'':'Dominio: '+quoteDomain.value+'.','Estimado orientativo: '+quoteEstimate.textContent].filter(Boolean).join('\n');
 };
 [service,mode,quoteBusiness,quotePdf,quoteCount,quoteContent,quoteDomain].forEach(el=>el.addEventListener('change',()=>{refreshPulfroxQuote();direct()}));
 form.addEventListener('reset',()=>setTimeout(()=>{selectedPlan='';refreshPulfroxQuote();direct()},0));
