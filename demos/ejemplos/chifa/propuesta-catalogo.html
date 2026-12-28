@@ -25,18 +25,27 @@ body{background:#faf9fc}.header-inner{height:auto;min-height:85px}.header .mode-
 .food-intro+.menu{padding-top:23px}
 @media(max-width:620px){.food-intro{padding-top:10px}.food-intro .intro-panel{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);min-height:160px;border-radius:13px}.intro-copy{padding:14px 9px 14px 14px;gap:7px}.intro-copy h1{font-size:clamp(23px,6.5vw,30px);line-height:1.04}.intro-copy p{font-size:11px;line-height:1.35}.intro-link{padding:8px 10px;min-height:39px;font-size:12px}.intro-photo{min-height:160px}.intro-photo:after{box-shadow:inset 16px 0 19px -12px #20142c}.food-intro+.menu{padding-top:14px}}
 @media(max-width:350px){.intro-copy h1{font-size:21px}.intro-copy p{font-size:10px}}
+
+/* Acceso al menú y carta unido al catálogo, no a la marca. */
+.header-inner{display:flex;justify-content:space-between;align-items:center;min-height:72px;padding:8px 0}
+html{scroll-padding-top:72px}
+.catalog-switch{position:sticky;top:72px;z-index:19;display:flex;justify-content:flex-start;background:#faf9fc;padding:5px 0 10px;margin-bottom:9px}
+.catalog-switch .mode-switch{width:min(100%,400px);margin:0;gap:5px;padding:4px}
+.catalog-switch .mode-switch button{flex:1;min-height:44px;padding:9px 20px;font-size:16px}
+.food-intro+.menu{padding-top:12px}
+@media(max-width:620px){.header-inner{min-height:60px;padding:5px 0;gap:8px}.header-cta{min-height:40px}.catalog-switch{top:60px;padding:5px 0 8px;margin-bottom:7px}.catalog-switch .mode-switch{width:100%;max-width:none}.catalog-switch .mode-switch button{min-height:44px;font-size:14px}.food-intro+.menu{padding-top:8px}html{scroll-padding-top:60px}}
 </style></head>
 <body>
 <svg width="0" height="0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute"><defs><filter id="pulpi-blanco" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 4 0 0 0 -0.4"/></filter></defs></svg>
 <header class="header"><div class="container header-inner">
 <a class="brand" href="#inicio" aria-label="PULFROX Chifa, inicio"><span class="brand-mark"><img src="assets/pulpi.webp" alt="" width="50" height="50"></span><span><strong>PULFROX</strong><small>CHIFA</small></span></a>
-<div class="mode-switch" role="group" aria-label="Tipo de pedido"><button type="button" data-mode="menu" aria-pressed="false">Menú</button><button type="button" data-mode="carta" aria-pressed="false">Carta</button></div>
+
 <button class="header-cta cart-trigger" id="cart-open" type="button" hidden>Mi pedido <span id="cart-count">0</span></button>
 </div></header>
 <main id="inicio">
 <section class="food-intro" aria-labelledby="intro-title"><div class="container"><div class="intro-panel"><div class="intro-copy"><h1 id="intro-title">El sabor<br>del <span>chifa.</span></h1><p>Arroces, tallarines y clásicos de la cocina peruano-china.</p><a class="intro-link" href="#carta" id="intro-catalog">Explorar platos <span aria-hidden="true">↓</span></a></div><div class="intro-photo"><img src="assets/plato-00.webp" alt="Arroz chaufa, fotografía ilustrativa" width="362" height="362" fetchpriority="high"></div></div></div></section>
 
-<section id="carta" class="menu section" hidden><div class="container">
+<section id="carta" class="menu section" hidden><div class="container"><div class="catalog-switch"><div class="mode-switch" role="group" aria-label="Tipo de pedido"><button type="button" data-mode="menu" aria-pressed="false">Menú</button><button type="button" data-mode="carta" aria-pressed="false">Carta</button></div></div>
 
 <div class="section-heading"><div><p class="eyebrow" id="catalog-eyebrow">PULFROX CHIFA</p><h2 id="catalog-title">Elige tu plato</h2></div><p id="catalog-description">Elige una categoría o busca tu plato favorito.</p></div>
 <div class="controls" id="controls" hidden>
