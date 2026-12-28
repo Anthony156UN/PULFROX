@@ -29,7 +29,7 @@ with sync_playwright() as p:
             plan_terms=page.locator(".tier-bottom").text_content()
             assert all(t in plan_terms for t in ("Antes de 4 mensualidades", "De 4 a 11 mensualidades pagadas", "S/80 adicionales", "Desde 12 mensualidades pagadas", "sin anualidad aparte"))
             assert page.locator(".tier-bottom a").get_attribute("data-mode")=="Plan mensual"
-            assert page.locator("text=Próximamente incorporaremos funciones avanzadas").count()==1
+            assert page.locator("text=Los carritos de demostración muestran una experiencia simulada").count()==1
             assert page.locator(".services .textlink").count()==6
             page.locator('.services [data-service="Catálogo digital"]').click()
             assert page.locator("#service").input_value()=="Catálogo digital"
@@ -203,6 +203,42 @@ with sync_playwright() as p:
             assert page.locator("#cart-total").inner_text()=="S/ 35.00"
             page.locator("#clear-cart").click()
             assert page.locator("#cart-total").inner_text()=="S/ 0.00"
+            assert not errors,(engine,width,errors)
+            assert not bad,(engine,width,bad)
+            page.close()
+        # Chifa: professional carta, no QR and no real ordering.
+        for width in (390,1440):
+            page=browser.new_page(viewport={"width":width,"height":844})
+            errors=[];bad=[]
+            page.on("pageerror",lambda e:errors.append(str(e)))
+            page.on("response",lambda r:bad.append(r.url) if r.status>=400 and r.url.startswith(base) else None)
+            assert page.goto(base+"/demos/ejemplos/chifa/index.html").ok
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+            assert page.locator(".product:visible").count()==12
+            page.locator("#search").fill("wantan")
+            assert page.locator(".product:visible").count()==2
+            page.locator("#clear-search").click()
+            page.locator('button[data-taste="dulce"]').click()
+            assert page.locator(".product:visible").count()==3
+            page.locator('button[data-taste="todos"]').click()
+            page.locator('[data-add="00"]').click()
+            page.locator("#entry").select_option("sopa")
+            page.locator("#qty-plus").click()
+            page.locator("#aji").check()
+            page.locator("#limon").check()
+            page.locator("#comment").fill("Sin cebolla")
+            assert page.locator("#custom-total").inner_text()=="S/ 54.00"
+            page.locator("#save-item").click()
+            page.locator("#cart-open").click()
+            assert page.locator("#cart-total").inner_text()=="S/ 54.00"
+            page.locator('[data-bulk="wantan"]').click()
+            assert page.locator("#cart-total").inner_text()=="S/ 50.00"
+            page.locator("#cutlery").check()
+            page.locator("#show-summary").click()
+            summary=page.locator("#summary-text").input_value()
+            assert all(x in summary for x in ("Sin cebolla","Cubiertos: Sí","Wantanes fritos","S/ 50.00","No es un pedido real."))
+            page.locator('[data-action="remove"]').click()
+            assert page.locator("#cart-empty").is_visible()
             assert not errors,(engine,width,errors)
             assert not bad,(engine,width,bad)
             page.close()
