@@ -206,7 +206,7 @@ with sync_playwright() as p:
             assert not errors,(engine,width,errors)
             assert not bad,(engine,width,bad)
             page.close()
-        # Chifa: professional carta, no QR and no real ordering.
+        # Chifa: menu and carta share the cart; included entries cost zero.
         for width in (390,1440):
             page=browser.new_page(viewport={"width":width,"height":844})
             errors=[];bad=[]
@@ -214,6 +214,27 @@ with sync_playwright() as p:
             page.on("response",lambda r:bad.append(r.url) if r.status>=400 and r.url.startswith(base) else None)
             assert page.goto(base+"/demos/ejemplos/chifa/index.html").ok
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+            assert page.locator(".choice").count()==2
+            assert not page.locator("#carta").is_visible()
+            page.locator('.choice[data-mode="menu"]').click()
+            assert page.locator(".product:visible").count()==73
+            page.locator('button[data-category="arroz-chaufa"]').click()
+            assert page.locator(".product:visible").count()==6
+            page.locator('[data-add="m-arroz-chaufa-1"]').click()
+            page.locator("#entry").select_option("none")
+            assert page.locator("#custom-total").inner_text()=="S/ 16.00"
+            page.locator("#entry").select_option("sopa")
+            assert page.locator("#custom-total").inner_text()=="S/ 16.00"
+            page.locator("#qty-plus").click()
+            page.locator("#split-entries").check()
+            page.locator("#portion-0").select_option("sopa")
+            page.locator("#portion-1").select_option("wantan")
+            page.locator("#aji").check()
+            page.locator("#limon").check()
+            page.locator("#comment").fill("Sin cebolla")
+            assert page.locator("#custom-total").inner_text()=="S/ 32.00"
+            page.locator("#save-item").click()
+            page.locator('button[data-mode="carta"]').click()
             assert page.locator(".product:visible").count()==12
             page.locator("#search").fill("wantan")
             assert page.locator(".product:visible").count()==2
@@ -221,24 +242,27 @@ with sync_playwright() as p:
             page.locator('button[data-taste="dulce"]').click()
             assert page.locator(".product:visible").count()==3
             page.locator('button[data-taste="todos"]').click()
-            page.locator('[data-add="00"]').click()
-            page.locator("#entry").select_option("sopa")
-            page.locator("#qty-plus").click()
-            page.locator("#aji").check()
-            page.locator("#limon").check()
-            page.locator("#comment").fill("Sin cebolla")
-            assert page.locator("#custom-total").inner_text()=="S/ 54.00"
+            page.locator('button[data-category="sopas"]').click()
+            assert page.locator(".product:visible").count()==2
+            page.locator('[data-add="04"]').click()
+            assert not page.locator("#entry-field").is_visible()
+            assert page.locator("#custom-total").inner_text()=="S/ 12.00"
             page.locator("#save-item").click()
             page.locator("#cart-open").click()
-            assert page.locator("#cart-total").inner_text()=="S/ 54.00"
-            page.locator('[data-bulk="wantan"]').click()
-            assert page.locator("#cart-total").inner_text()=="S/ 50.00"
+            assert page.locator("#cart-total").inner_text()=="S/ 44.00"
+            assert page.locator(".cart-group-title").count()==2
+            assert page.locator(".cart-line").count()==3
+            page.locator('[data-bulk="none"]').click()
+            assert page.locator("#cart-total").inner_text()=="S/ 44.00"
+            page.locator("#service-mode").select_option("llevar")
             page.locator("#cutlery").check()
             page.locator("#show-summary").click()
             summary=page.locator("#summary-text").input_value()
-            assert all(x in summary for x in ("Sin cebolla","Cubiertos: Sí","Wantanes fritos","S/ 50.00","No es un pedido real."))
-            page.locator('[data-action="remove"]').click()
+            assert all(x in summary for x in ("Sin cebolla","Cubiertos: Sí","Sin entrada","Para llevar","S/ 44.00","No es un pedido real."))
+            for _ in range(3):
+                page.locator('[data-action="remove"]').first.click()
             assert page.locator("#cart-empty").is_visible()
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
             assert not errors,(engine,width,errors)
             assert not bad,(engine,width,bad)
             page.close()
