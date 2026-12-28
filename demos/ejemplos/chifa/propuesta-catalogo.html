@@ -207,7 +207,7 @@ if(typeof document!=='undefined')(()=>{
     $('carta').hidden=false;$('catalog-eyebrow').textContent=mode==='menu'?'Menú':'Carta';
     $('catalog-title').textContent=mode==='menu'?'Menú del restaurante':'Carta del restaurante';
     $('catalog-description').textContent=mode==='menu'?'Entrada incluida a elección; también puedes pedir sin entrada.':'Platos y bebidas independientes · carta ilustrativa de demostración.';
-    renderMenu();if(scroll) $('carta').scrollIntoView({behavior:'auto',block:'start'});
+    renderMenu();if(scroll && $('carta').getBoundingClientRect().top < -10) $('carta').scrollIntoView({behavior:'instant',block:'start'});
   }
   modeButtons.forEach(b=>b.addEventListener('click',e=>{e.preventDefault();selectMode(b.dataset.mode);history.replaceState(null,'',b.dataset.mode==='menu'?'#menu':'#carta')}));
   $('search').addEventListener('input',renderMenu);tasteButtons.forEach(b=>b.addEventListener('click',()=>{activeTaste=b.dataset.taste;renderMenu()}));$('clear-search').addEventListener('click',()=>{$('search').value='';renderMenu();$('search').focus()});$('reset').addEventListener('click',()=>{activeCat=activeTaste='todos';$('search').value='';renderMenu();$('search').focus()});$('controls').hidden=false;renderMenu();
