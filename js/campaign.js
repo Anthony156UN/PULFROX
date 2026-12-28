@@ -13,7 +13,7 @@
   const reopenRequested = new URLSearchParams(location.search).get('campana') === '2027';
   const offers = [
     {id:'menu', name:'Menú PDF + QR', old:'S/50', price:'S/40', img:'foto-4748542.webp', desc:'Menú individual y QR estático.', service:4},
-    {id:'pdf', name:'PDF interactivo + QR', old:'S/70', price:'S/55', img:'foto-34110265.webp', desc:'Menú + carta PDF interactivos.', service:4},
+    {id:'pdf', name:'Menú interactivo + QR', old:'S/70', price:'S/55', img:'foto-34110265.webp', desc:'Carta web sencilla con categorías y QR estático.', service:6},
     {id:'carta', name:'Carta digital web', old:'Desde S/120', price:'Desde S/90', img:'foto-34110265.webp', desc:'Platos, fotos, categorías y precios.', service:2},
     {id:'landing', name:'Landing page', old:'Desde S/200', price:'Desde S/120', img:'foto-3747073.webp', desc:'Presentación y contacto comercial.', service:0},
     {id:'catalogo', name:'Catálogo web', old:'Desde S/150', price:'Desde S/120', img:'foto-7960485.webp', desc:'Hasta 10 productos.', service:3}
@@ -24,7 +24,8 @@
   const estimate = (s,m,pdf,count) => {
     if (!active || m === 'Plan mensual') return null;
     const note = ' Adelanto y saldo se acuerdan antes de contratar; sujeto a disponibilidad.';
-    if (s === 'Menú digital PDF con QR') return (pdf === 'double' ? 'Oferta: S/55 (antes S/70) · menú + carta PDF interactivos.' : 'Oferta: S/40 (antes S/50) · menú PDF individual + QR.') + ' Pago único.' + note;
+    if (s === 'Menú digital PDF con QR') return 'Oferta: S/40 (antes S/50) · menú PDF individual + QR. Pago único.' + note;
+    if (s === 'Menú interactivo con QR') return 'Oferta: S/55 (antes S/70) · menú web sencillo con categorías y QR estático. Pago único por diseño; alojamiento gratuito sujeto a las condiciones del proveedor.' + note;
     if (s === 'Página web básica') return 'Oferta: landing básica desde S/120 (antes desde S/200). Pago único por diseño; dominio y hosting aparte.' + note;
     if (s === 'Carta web interactiva') return 'Oferta: carta digital web desde S/90 (antes desde S/120). Pago único por diseño; dominio y hosting aparte.' + note;
     if (s === 'Catálogo digital') return Number(count)>10 ? 'Más de 10 productos: cotización personalizada. La oferta desde S/120 aplica al catálogo básico de hasta 10 productos.' : 'Oferta: catálogo web desde S/120 (antes desde S/150) hasta 10 productos. Pago único por diseño; dominio y hosting aparte.' + note;
@@ -36,8 +37,8 @@
   const $ = s => document.querySelector(s);
   const priceMarkup = x => '<span class="launch-prices"><del>'+x.old+'</del><strong>'+x.price+'</strong></span>';
   const action = x => '<a class="launch-cta" href="'+whatsapp(x)+'" target="_blank" rel="noopener noreferrer">Me interesa <span aria-hidden="true">↗</span></a>';
-  const cards = () => offers.map(x => '<article class="launch-card"><a class="launch-card-link" href="'+whatsapp(x)+'" target="_blank" rel="noopener noreferrer" aria-label="Consultar '+x.name+', '+x.price+' por WhatsApp"><div class="launch-thumb launch-thumb-'+x.id+'"><img src="img/campana/facebook-2027.webp" alt="" loading="lazy" width="1122" height="1402"></div><div class="launch-card-body"><h3>'+x.name+'</h3><p>'+x.desc+'</p>'+priceMarkup(x)+'<span class="launch-cta">Me interesa <span aria-hidden="true">↗</span></span></div></a></article>').join('');
-  const terms = '10 cupos compartidos entre las cinco ofertas, sujetos a disponibilidad. Pago único por diseño. Hosting y dominio aparte en servicios web. Precios desde según alcance.';
+  const cards = () => offers.map(x => '<article class="launch-card"><a class="launch-card-link" href="'+whatsapp(x)+'" target="_blank" rel="noopener noreferrer" aria-label="Consultar '+x.name+', '+x.price+' por WhatsApp"><div class="launch-thumb launch-thumb-'+x.id+'"><img src="'+(x.id==='pdf'?'demos/ejemplos/burgers/assets/burger-principal.webp':'img/campana/facebook-2027.webp')+'" alt="" loading="lazy"></div><div class="launch-card-body"><h3>'+x.name+'</h3><p>'+x.desc+'</p>'+priceMarkup(x)+'<span class="launch-cta">Me interesa <span aria-hidden="true">↗</span></span></div></a></article>').join('');
+  const terms = '10 cupos compartidos entre las cinco ofertas, sujetos a disponibilidad. Pago único por diseño. Menú interactivo con alojamiento gratuito sujeto a condiciones del proveedor. Hosting y dominio aparte en los demás servicios web. Precios desde según alcance.';
   const label = '<span class="launch-kicker" style="color:#4ade80;margin-bottom:8px">¡La campaña ya comenzó!</span>';
   const hero = $('#inicio');
   if(hero) hero.insertAdjacentHTML('beforebegin','<aside class="launch-strip"><a href="#novedades">Ofertas imperdibles · Campaña 2027 <span>Ver ofertas ↗</span></a></aside>');
@@ -66,7 +67,7 @@
     const thumb=el.querySelector('.service-thumb');
     if(thumb){
       thumb.classList.add('launch-thumb','launch-thumb-'+offer.id);
-      thumb.innerHTML='<img src="img/campana/facebook-2027.webp" alt="" loading="lazy" width="1122" height="1402">';
+      thumb.innerHTML=offer.id==='pdf'?'<img src="demos/ejemplos/burgers/assets/burger-principal.webp" alt="" loading="lazy">':'<img src="img/campana/facebook-2027.webp" alt="" loading="lazy" width="1122" height="1402">';
     }
     const cta=el.querySelector('.btn.primary');
     if(cta){cta.href=whatsapp(offer);cta.target='_blank';cta.rel='noopener noreferrer';cta.textContent='Me interesa ↗';cta.setAttribute('aria-label','Consultar '+offer.name+' por WhatsApp');cta.dataset.mode='Pago único';}
@@ -76,7 +77,7 @@
   [...document.querySelectorAll('#preguntas details')].forEach(d=>{
     const title=d.querySelector('summary')?.textContent||'';
     const p=d.querySelector('p');if(!p)return;
-    if(title.includes('¿Cuánto cuesta mi web?'))p.textContent='Oferta de lanzamiento: menú PDF + QR S/40 (antes S/50), menú + carta PDF interactivos S/55 (antes S/70), carta web desde S/90 (antes desde S/120), catálogo web desde S/120 hasta 10 productos (antes desde S/150), landing desde S/120 (antes desde S/200). Web empresarial desde S/300 sin descuento. Los precios desde se confirman según alcance. Hosting y dominio aparte en servicios web de pago único.';
+    if(title.includes('¿Cuánto cuesta mi web?'))p.textContent='Oferta de lanzamiento: menú PDF + QR S/40 (antes S/50), menú interactivo + QR S/55 (antes S/70), carta web desde S/90 (antes desde S/120), catálogo web desde S/120 hasta 10 productos (antes desde S/150), landing desde S/120 (antes desde S/200). Web empresarial desde S/300 sin descuento. Los precios desde se confirman según alcance. Alojamiento gratuito del menú interactivo sujeto a condiciones del proveedor; hosting y dominio aparte en los demás servicios web de pago único.';
     if(title.includes('¿El adelanto y el pago inicial son lo mismo?'))p.textContent='En pago único promocional se acuerdan adelanto y saldo antes de contratar. El adelanto se descuenta del precio total. Plan mensual: S/120 de configuración + S/50 por mes. Primer pago S/170, mínimo 4 mensualidades (S/320). Primer año S/720; segundo S/600 si se mantiene alcance y tarifa.';
   });
 })();
