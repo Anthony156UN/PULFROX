@@ -225,10 +225,15 @@ with sync_playwright() as p:
                 page.locator('button[data-category="arroz-chaufa"]').click()
             assert page.locator(".product:visible").count()==6
             page.locator('[data-add="m-arroz-chaufa-1"]').click()
-            page.locator("#entry").select_option("none")
+            page.locator('[data-entry-option="none"]').click()
             assert page.locator("#custom-total").inner_text()=="S/ 16.00"
-            page.locator("#entry").select_option("sopa")
+            page.locator('[data-entry-option="sopa"]').click()
             assert page.locator("#custom-total").inner_text()=="S/ 16.00"
+            assert page.locator('[data-entry-option="sopa"]').get_attribute("aria-pressed")=="true"
+            page.locator('[data-entry-option="wantan"]').click()
+            assert page.locator('[data-entry-option="wantan"]').get_attribute("aria-pressed")=="true"
+            assert page.locator("#custom-total").inner_text()=="S/ 16.00"
+            page.locator('[data-entry-option="sopa"]').click()
             page.locator("#qty-plus").click()
             page.locator("#split-entries").check()
             page.locator("#portion-0").select_option("sopa")

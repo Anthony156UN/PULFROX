@@ -34,7 +34,17 @@ html{scroll-padding-top:72px}
 .catalog-switch .mode-switch button{flex:1;min-width:0;min-height:58px;padding:12px 20px;font-size:21px}
 .food-intro+.menu{padding-top:12px}
 @media(max-width:620px){.header-inner{min-height:60px;padding:5px 0;gap:8px}.header-cta{min-height:40px}.catalog-switch{top:60px;padding:5px 0 8px;margin-bottom:7px}.catalog-switch .mode-switch{width:100%;max-width:none}.catalog-switch .mode-switch button{min-height:50px;padding:9px 12px;font-size:17px}.food-intro+.menu{padding-top:8px}html{scroll-padding-top:60px}}
-.note-help{font-size:12px;line-height:1.4;color:#625d68;margin:4px 0 8px}#share-whatsapp{display:flex;align-items:center;justify-content:center;text-decoration:none;margin:8px 0}#order-summary #copy-summary{margin-top:8px}</style></head>
+.note-help{font-size:12px;line-height:1.4;color:#625d68;margin:4px 0 8px}#share-whatsapp{display:flex;align-items:center;justify-content:center;text-decoration:none;margin:8px 0}#order-summary #copy-summary{margin-top:8px}</style><style>
+.entry-panel{background:#faf7ff;border:1px solid #ded3f2;border-radius:13px;padding:12px;margin:12px 0}
+#entry-heading{display:block;font-size:16px;color:#141019}
+.entry-hint{font-size:12px;color:#61586c;margin:3px 0 9px}
+.entry-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:8px}
+.entry-options button{font:inherit;font-size:13px;font-weight:700;line-height:1.2;min-height:46px;padding:7px 5px;border:1px solid #d2c8df;border-radius:9px;background:#fff;color:#251a36;cursor:pointer}
+.entry-options button[aria-pressed="true"]{background:#6b35bd;color:#fff;border-color:#6b35bd}
+.entry-options button:focus-visible{outline:3px solid #ad85f3;outline-offset:2px}
+.entry-options[hidden],#entry[hidden]{display:none!important}
+@media(max-width:380px){.entry-options button{font-size:12px;padding:6px 3px}}
+</style></head>
 <body>
 <svg width="0" height="0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute"><defs><filter id="pulpi-blanco" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 4 0 0 0 -0.4"/></filter></defs></svg>
 <header class="header"><div class="container header-inner">
@@ -151,7 +161,7 @@ html{scroll-padding-top:72px}
 <form id="customize-form"><div class="modal-top"><div><p class="eyebrow">Personaliza tu plato</p><h2 id="customize-title"></h2></div><button type="button" class="close-dialog" data-close="customize-dialog" aria-label="Cerrar">×</button></div>
 <div class="custom-product"><img id="custom-image" alt="" width="88" height="88"><div><strong id="custom-unit"></strong><p id="custom-description"></p></div></div>
 <label for="quantity">Cantidad</label><div class="quantity-picker"><button type="button" id="qty-minus" aria-label="Reducir cantidad">−</button><input type="number" min="1" max="30" value="1" id="quantity" required><button type="button" id="qty-plus" aria-label="Aumentar cantidad">+</button></div>
-<div id="entry-field" class="option-block"><label for="entry">Entrada (por plato)</label><select id="entry"><option value="none">Sin entrada · mismo precio</option><option value="sopa">Sopa wantán · incluida</option><option value="wantan">Wantán frito · incluido</option></select><label class="check" id="split-label" hidden><input type="checkbox" id="split-entries"> Elegir una entrada distinta por porción</label><div id="portion-entries" hidden></div></div>
+<div id="entry-field" class="option-block entry-panel"><strong id="entry-heading">Elige tu entrada</strong><p class="entry-hint">Una por plato, incluida en el precio del menú.</p><div id="entry-options" class="entry-options" role="group" aria-labelledby="entry-heading"><button type="button" data-entry-option="sopa" aria-pressed="false">Sopa wantán</button><button type="button" data-entry-option="wantan" aria-pressed="false">Wantán frito</button><button type="button" data-entry-option="none" aria-pressed="true">Sin entrada</button></div><select id="entry" hidden aria-hidden="true" tabindex="-1"><option value="none">Sin entrada</option><option value="sopa">Sopa wantán</option><option value="wantan">Wantán frito</option></select><label class="check" id="split-label" hidden><input type="checkbox" id="split-entries"> Elegir una entrada distinta por porción</label><div id="portion-entries" hidden></div></div>
 <fieldset id="condiments"><legend>Acompañamientos sin recargo</legend><label class="check"><input id="aji" type="checkbox"> Ají</label><label class="check"><input id="limon" type="checkbox"> Limón</label></fieldset>
 <label for="comment">Indicaciones para cocina <small>(opcional)</small></label><p class="note-help" id="comment-help">Si pides varios platos, indica cuántos llevan cada detalle. La nota se conserva para todo este grupo, incluso si eliges entradas distintas.</p><textarea id="comment" maxlength="240" rows="3" aria-describedby="comment-help" placeholder="Ej. 2 con salsa aparte, 3 sin cebolla"></textarea>
 <div class="modal-total"><span>Subtotal</span><strong id="custom-total">S/ 0.00</strong></div><button class="button primary full" id="save-item" type="submit">Agregar al pedido</button></form></dialog>
@@ -257,16 +267,18 @@ if(typeof document!=='undefined')(()=>{
     });}persist();
   }
   function selected(){return sanitizeLine({id:current,qty:$('quantity').value,entry:$('entry').value,aji:$('aji').checked,limon:$('limon').checked,comment:$('comment').value},products)}
+  function syncEntryOptions(){document.querySelectorAll('[data-entry-option]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.entryOption===$('entry').value)));}
+  document.querySelectorAll('[data-entry-option]').forEach(b=>b.addEventListener('click',()=>{$('entry').value=b.dataset.entryOption;syncEntryOptions();updateSubtotal()}));
   function portionControls(){
     if(!current)return;const qty=clampQty($('quantity').value),eligible=products[current].eligible;
     $('split-label').hidden=!eligible||qty<2;
     if(qty<2||!eligible)$('split-entries').checked=false;
     const prev=[...$('portion-entries').querySelectorAll('select')].map(x=>x.value);
     const enabled=eligible&&qty>1&&$('split-entries').checked;
-    $('portion-entries').hidden=!enabled;$('entry').disabled=enabled;
+    $('portion-entries').hidden=!enabled;$('entry-options').hidden=enabled;$('entry').disabled=enabled;syncEntryOptions();
     $('portion-entries').replaceChildren();
     if(enabled)for(let i=0;i<qty;i++){
-      const row=node('div',undefined,'portion-row'),label=node('label','Porción '+(i+1)),sel=$('entry').cloneNode(true);sel.id='portion-'+i;sel.disabled=false;sel.value=prev[i]||$('entry').value;label.htmlFor=sel.id;row.append(label,sel);$('portion-entries').append(row)
+      const row=node('div',undefined,'portion-row'),label=node('label','Porción '+(i+1)),sel=$('entry').cloneNode(true);sel.id='portion-'+i;sel.disabled=false;sel.hidden=false;sel.removeAttribute('aria-hidden');sel.removeAttribute('tabindex');sel.value=prev[i]||$('entry').value;label.htmlFor=sel.id;row.append(label,sel);$('portion-entries').append(row)
     }
   }
   function updateSubtotal(){if(current)$('custom-total').textContent=money(totalLine(selected(),products))}
@@ -279,7 +291,7 @@ if(typeof document!=='undefined')(()=>{
   function openCart(){$('bulk-status').textContent='';renderCart();cart.showModal()}
   document.querySelectorAll('[data-add]').forEach(b=>{b.hidden=false;b.addEventListener('click',()=>openProduct(b.dataset.add))});
   $('cart-open').hidden=false;$('cart-open').addEventListener('click',openCart);$('quick-cart').addEventListener('click',openCart);
-  $('quantity').addEventListener('input',()=>{portionControls();updateSubtotal()});$('split-entries').addEventListener('change',portionControls);$('entry').addEventListener('change',updateSubtotal);$('qty-minus').addEventListener('click',()=>{$('quantity').value=clampQty(Number($('quantity').value)-1);portionControls();updateSubtotal()});$('qty-plus').addEventListener('click',()=>{$('quantity').value=clampQty(Number($('quantity').value)+1);portionControls();updateSubtotal()});
+  $('quantity').addEventListener('input',()=>{portionControls();updateSubtotal()});$('split-entries').addEventListener('change',portionControls);$('entry').addEventListener('change',()=>{syncEntryOptions();updateSubtotal()});$('qty-minus').addEventListener('click',()=>{$('quantity').value=clampQty(Number($('quantity').value)-1);portionControls();updateSubtotal()});$('qty-plus').addEventListener('click',()=>{$('quantity').value=clampQty(Number($('quantity').value)+1);portionControls();updateSubtotal()});
   $('customize-form').addEventListener('submit',ev=>{ev.preventDefault();if(!current)return;const newLines=selectedLines();if(lines.length-(editing>=0?1:0)+newLines.length>100){toast('Has alcanzado el límite de la demo.');return}if(editing>=0){const batch=newLines[0].batch;lines.forEach(l=>{if(l.batch===batch)l.comment=newLines[0].comment});lines.splice(editing,1,...newLines)}else lines.push(...newLines);renderCart();modal.close();toast(editing>=0?'Cambios guardados':'Plato agregado a tu pedido')});
   modal.addEventListener('close',()=>{if(fromCart){fromCart=false;openCart()}current=null;editing=-1});
   document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.close).close()));
