@@ -37,7 +37,8 @@
   const $ = s => document.querySelector(s);
   const priceMarkup = x => '<span class="launch-prices"><del>'+x.old+'</del><strong>'+x.price+'</strong></span>';
   const action = x => '<a class="launch-cta" href="'+whatsapp(x)+'" target="_blank" rel="noopener noreferrer">Me interesa <span aria-hidden="true">↗</span></a>';
-  const cards = () => offers.map(x => '<article class="launch-card"><a class="launch-card-link" href="'+whatsapp(x)+'" target="_blank" rel="noopener noreferrer" aria-label="Consultar '+x.name+', '+x.price+' por WhatsApp"><div class="launch-thumb launch-thumb-'+x.id+'"><img src="'+(x.id==='pdf'?'demos/ejemplos/burgers/assets/burger-principal.webp':x.id==='carta'?'demos/ejemplos/chifa/assets/plato-00.webp':'img/campana/facebook-2027.webp')+'" alt="" loading="lazy"></div><div class="launch-card-body"><h3>'+x.name+'</h3><p>'+x.desc+'</p>'+priceMarkup(x)+'<span class="launch-cta">Me interesa <span aria-hidden="true">↗</span></span></div></a></article>').join('');
+  const brandedCover = x => document.querySelector('[data-service-card="'+x.service+'"] .pf-brand-cover')?.outerHTML || '';
+  const cards = () => offers.map(x => '<article class="launch-card"><a class="launch-card-link" href="'+whatsapp(x)+'" target="_blank" rel="noopener noreferrer" aria-label="Consultar '+x.name+', '+x.price+' por WhatsApp"><div class="launch-thumb pf-cover-thumb">'+brandedCover(x)+'</div><div class="launch-card-body"><h3>'+x.name+'</h3><p>'+x.desc+'</p>'+priceMarkup(x)+'<span class="launch-cta">Me interesa <span aria-hidden="true">↗</span></span></div></a></article>').join('');
   const terms = '10 cupos compartidos entre las cinco ofertas, sujetos a disponibilidad. Pago único por diseño. Menú interactivo con alojamiento gratuito sujeto a condiciones del proveedor. Hosting y dominio aparte en los demás servicios web. Precios desde según alcance.';
   const label = '<span class="launch-kicker" style="color:#4ade80;margin-bottom:8px">¡La campaña ya comenzó!</span>';
   const hero = $('#inicio');
@@ -64,11 +65,6 @@
     const el=$('[data-service-card="'+catalogIds[offer.id]+'"]');if(!el)continue;
     const p=el.querySelector('p');
     if(p)p.innerHTML=priceMarkup(offer)+'<span class="launch-inline-note">'+offer.desc+' Pago único.</span>';
-    const thumb=el.querySelector('.service-thumb');
-    if(thumb){
-      thumb.classList.add('launch-thumb','launch-thumb-'+offer.id);
-      thumb.innerHTML=offer.id==='pdf'?'<img src="demos/ejemplos/burgers/assets/burger-principal.webp" alt="" loading="lazy">':offer.id==='carta'?'<img src="demos/ejemplos/chifa/assets/plato-00.webp" alt="" loading="lazy">':'<img src="img/campana/facebook-2027.webp" alt="" loading="lazy" width="1122" height="1402">';
-    }
     const cta=el.querySelector('.btn.primary');
     if(cta){cta.href=whatsapp(offer);cta.target='_blank';cta.rel='noopener noreferrer';cta.textContent='Me interesa ↗';cta.setAttribute('aria-label','Consultar '+offer.name+' por WhatsApp');cta.dataset.mode='Pago único';}
   }

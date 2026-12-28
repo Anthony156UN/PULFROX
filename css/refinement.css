@@ -85,3 +85,29 @@ details.tier-bottom .btn{margin-top:15px;width:max-content;max-width:100%}
 .scene-category small{color:#c7aedb;font-size:.85em;font-weight:500}
 @media(max-width:780px){.scene-category{font-size:.72rem;padding:5px 9px;left:7%;top:-1%}.controls{gap:8px}.dots button{min-width:20px}}
 @media(max-width:350px){.controls{gap:6px}.dots button{min-width:18px}.dots button[aria-pressed=true] span{width:25px}}
+
+
+/* Portfolio cover family: original Pulpi mark + Gemini editorial backgrounds.
+   The source image is shared so six covers only load one photograph resource. */
+.service-thumb.pf-cover-thumb,.launch-thumb.pf-cover-thumb,#launch-dialog .launch-thumb.pf-cover-thumb{
+  aspect-ratio:16/10;height:auto;min-height:0;position:relative;background:#0b0a0e;overflow:hidden;
+}
+.pf-cover-thumb::after{display:none}
+.pf-brand-cover{position:absolute;inset:0;width:100%;height:100%;min-height:0;overflow:hidden;isolation:isolate;container-type:inline-size;background:#0b0a0e}
+.pf-cover-art{position:absolute;inset:0;width:100%;height:100%;z-index:-2;display:block}
+.pf-brand-cover::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#09080de8 0%,#09080dba 29%,#09080d25 57%,transparent 76%)}
+.pf-cover-label{position:absolute;left:6.5%;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-start;color:#fff;gap:.12em;max-width:86%;font-size:clamp(12px,6.7cqw,34px);line-height:1.04;letter-spacing:.01em;text-shadow:0 2px 8px #000b}
+.pf-cover-logo{display:block;width:1.7em;aspect-ratio:1;background:url('../demos/ejemplos/chifa/assets/pulpi.webp') center / contain no-repeat;margin-bottom:.3em;border-radius:12%;flex:none}
+.pf-cover-wordmark{font-size:.76em;font-weight:850;letter-spacing:.08em}
+.pf-cover-name{font-size:1.3em;font-weight:850;letter-spacing:-.03em;color:#c09bff;line-height:1.1}
+.pf-cover-empresa .pf-cover-name{font-size:.82em;letter-spacing:-.02em}
+.pf-cover-type{margin-top:.55em;font-size:.30em;letter-spacing:.10em;font-weight:700;color:#f6efff}
+@media(max-width:620px){
+ .services.service-catalog .service-tile:not(.service-support){display:flex;flex-direction:column;}
+ .services.service-catalog .service-thumb.pf-cover-thumb{aspect-ratio:16/9;height:auto;min-height:0}
+ .services.service-catalog .service-tile-body{padding:15px;gap:8px}
+}
+@media(max-width:640px){
+ .launch-card:last-child .launch-thumb.pf-cover-thumb,#launch-dialog .launch-card:last-child .launch-thumb.pf-cover-thumb{height:100%;aspect-ratio:auto;min-height:112px}
+ .launch-thumb .pf-cover-label{font-size:clamp(9px,7.3cqw,20px)}
+}
