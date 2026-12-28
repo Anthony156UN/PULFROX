@@ -214,11 +214,15 @@ with sync_playwright() as p:
             page.on("response",lambda r:bad.append(r.url) if r.status>=400 and r.url.startswith(base) else None)
             assert page.goto(base+"/demos/ejemplos/chifa/index.html").ok
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
-            assert page.locator(".choice").count()==2
-            assert not page.locator("#carta").is_visible()
-            page.locator('.choice[data-mode="menu"]').click()
+            assert page.locator(".mode-switch button").count()==2
+            assert page.locator("#carta").is_visible()
+            assert page.locator('.mode-switch button[data-mode="menu"]').get_attribute("aria-pressed")=="true"
+            assert page.locator(".product img[src]").count()==85
             assert page.locator(".product:visible").count()==73
-            page.locator('button[data-category="arroz-chaufa"]').click()
+            if page.locator("#category-select").is_visible():
+                page.locator("#category-select").select_option("arroz-chaufa")
+            else:
+                page.locator('button[data-category="arroz-chaufa"]').click()
             assert page.locator(".product:visible").count()==6
             page.locator('[data-add="m-arroz-chaufa-1"]').click()
             page.locator("#entry").select_option("none")
@@ -239,10 +243,17 @@ with sync_playwright() as p:
             page.locator("#search").fill("wantan")
             assert page.locator(".product:visible").count()==2
             page.locator("#clear-search").click()
-            page.locator('button[data-taste="dulce"]').click()
+            if page.locator("#taste-select").is_visible():
+                page.locator("#taste-select").select_option("dulce")
+            else:
+                page.locator('button[data-taste="dulce"]').click()
             assert page.locator(".product:visible").count()==3
-            page.locator('button[data-taste="todos"]').click()
-            page.locator('button[data-category="sopas"]').click()
+            if page.locator("#taste-select").is_visible():
+                page.locator("#taste-select").select_option("todos")
+                page.locator("#category-select").select_option("sopas")
+            else:
+                page.locator('button[data-taste="todos"]').click()
+                page.locator('button[data-category="sopas"]').click()
             assert page.locator(".product:visible").count()==2
             page.locator('[data-add="04"]').click()
             assert not page.locator("#entry-field").is_visible()
@@ -261,6 +272,30 @@ with sync_playwright() as p:
             assert all(x in summary for x in ("Sin cebolla","Cubiertos: Sí","Sin entrada","Para llevar","S/ 44.00","No es un pedido real."))
             for _ in range(3):
                 page.locator('[data-action="remove"]').first.click()
+            assert page.locator("#cart-empty").is_visible()
+            # Owner's actual scenario: five tipakay, two with sauce on the side.
+            page.locator('[data-close="cart-dialog"]').first.click()
+            if page.locator("#category-select").is_visible():
+                page.locator("#category-select").select_option("todos")
+            else:
+                page.locator('button[data-category="todos"]').click()
+            page.locator("#search").fill("tipakay")
+            assert page.locator(".product:visible").count()==1
+            page.locator('[data-add="06"]').click()
+            page.locator("#quantity").fill("5")
+            page.locator("#comment").fill("2 con salsa aparte")
+            assert page.locator("#custom-total").inner_text()=="S/ 110.00"
+            page.locator("#save-item").click()
+            page.locator("#cart-open").click()
+            page.locator("#service-mode").select_option("mesa")
+            page.locator("#table-number").fill("04")
+            page.locator("#show-summary").click()
+            summary=page.locator("#summary-text").input_value()
+            assert "5 × Pollo tipakay — S/ 110.00" in summary
+            assert summary.count("(2 con salsa aparte)")==1
+            assert "Mesa: 04" in summary
+            assert unquote(page.locator("#share-whatsapp").get_attribute("href")).split("?text=",1)[1]==summary
+            page.locator('[data-action="remove"]').first.click()
             assert page.locator("#cart-empty").is_visible()
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
             assert not errors,(engine,width,errors)
