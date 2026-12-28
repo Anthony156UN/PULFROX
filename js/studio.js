@@ -102,7 +102,7 @@ all('.plans article').forEach(a=>a.onpointermove=e=>{
  a.style.setProperty('--px',e.clientX-r.left+'px');a.style.setProperty('--py',e.clientY-r.top+'px')
 });
 const form=one('#quote'),service=one('#service'),mode=one('#mode'),details=one('#details'),message=one('#message'),compose=one('#compose'),guide=one('#guide');
-const mail='anthonylayme201@gmail.com',wa='https://wa.me/51902707751?text=';
+const mail='pulfrox@gmail.com',wa='https://wa.me/51902707751?text=';
 function channels(msg){
  const value=encodeURIComponent(msg),subject=encodeURIComponent('Consulta PULFROX'+(service.value?' | '+service.value:''));
  return [wa+value,'https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(mail)+'&su='+subject+'&body='+value,'mailto:'+mail+'?subject='+subject+'&body='+value];
