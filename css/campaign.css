@@ -85,3 +85,6 @@
 
 /* Foto del menú web: evitar el recorte del cartel anterior de PDF interactivo. */
 .launch-thumb-pdf img{inset:0;width:100%;height:100%;max-width:100%;object-fit:cover;transform:none;filter:none}.launch-card:hover .launch-thumb-pdf img{transform:scale(1.04)}
+
+/* Chifa: use actual demo food rather than cropping the campaign poster. */
+.launch-thumb-carta img{inset:0;width:100%;height:100%;max-width:100%;object-fit:cover;transform:none;filter:none}.launch-card:hover .launch-thumb-carta img{transform:scale(1.04)}

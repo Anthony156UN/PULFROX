@@ -14,7 +14,7 @@
   const offers = [
     {id:'menu', name:'Menú PDF + QR', old:'S/50', price:'S/40', img:'foto-4748542.webp', desc:'Menú individual y QR estático.', service:4},
     {id:'pdf', name:'Menú interactivo + QR', old:'S/70', price:'S/55', img:'foto-34110265.webp', desc:'Carta web sencilla con categorías y QR estático.', service:6},
-    {id:'carta', name:'Carta digital web', old:'Desde S/120', price:'Desde S/90', img:'foto-34110265.webp', desc:'Platos, fotos, categorías y precios.', service:2},
+    {id:'carta', name:'Carta digital web', old:'Desde S/120', price:'Desde S/90', img:'foto-34110265.webp', desc:'Carta completa, buscador y filtros. Carrito avanzado a cotizar.', service:2},
     {id:'landing', name:'Landing page', old:'Desde S/200', price:'Desde S/120', img:'foto-3747073.webp', desc:'Presentación y contacto comercial.', service:0},
     {id:'catalogo', name:'Catálogo web', old:'Desde S/150', price:'Desde S/120', img:'foto-7960485.webp', desc:'Hasta 10 productos.', service:3}
   ];
@@ -37,7 +37,7 @@
   const $ = s => document.querySelector(s);
   const priceMarkup = x => '<span class="launch-prices"><del>'+x.old+'</del><strong>'+x.price+'</strong></span>';
   const action = x => '<a class="launch-cta" href="'+whatsapp(x)+'" target="_blank" rel="noopener noreferrer">Me interesa <span aria-hidden="true">↗</span></a>';
-  const cards = () => offers.map(x => '<article class="launch-card"><a class="launch-card-link" href="'+whatsapp(x)+'" target="_blank" rel="noopener noreferrer" aria-label="Consultar '+x.name+', '+x.price+' por WhatsApp"><div class="launch-thumb launch-thumb-'+x.id+'"><img src="'+(x.id==='pdf'?'demos/ejemplos/burgers/assets/burger-principal.webp':'img/campana/facebook-2027.webp')+'" alt="" loading="lazy"></div><div class="launch-card-body"><h3>'+x.name+'</h3><p>'+x.desc+'</p>'+priceMarkup(x)+'<span class="launch-cta">Me interesa <span aria-hidden="true">↗</span></span></div></a></article>').join('');
+  const cards = () => offers.map(x => '<article class="launch-card"><a class="launch-card-link" href="'+whatsapp(x)+'" target="_blank" rel="noopener noreferrer" aria-label="Consultar '+x.name+', '+x.price+' por WhatsApp"><div class="launch-thumb launch-thumb-'+x.id+'"><img src="'+(x.id==='pdf'?'demos/ejemplos/burgers/assets/burger-principal.webp':x.id==='carta'?'demos/ejemplos/chifa/assets/plato-00.webp':'img/campana/facebook-2027.webp')+'" alt="" loading="lazy"></div><div class="launch-card-body"><h3>'+x.name+'</h3><p>'+x.desc+'</p>'+priceMarkup(x)+'<span class="launch-cta">Me interesa <span aria-hidden="true">↗</span></span></div></a></article>').join('');
   const terms = '10 cupos compartidos entre las cinco ofertas, sujetos a disponibilidad. Pago único por diseño. Menú interactivo con alojamiento gratuito sujeto a condiciones del proveedor. Hosting y dominio aparte en los demás servicios web. Precios desde según alcance.';
   const label = '<span class="launch-kicker" style="color:#4ade80;margin-bottom:8px">¡La campaña ya comenzó!</span>';
   const hero = $('#inicio');
@@ -67,7 +67,7 @@
     const thumb=el.querySelector('.service-thumb');
     if(thumb){
       thumb.classList.add('launch-thumb','launch-thumb-'+offer.id);
-      thumb.innerHTML=offer.id==='pdf'?'<img src="demos/ejemplos/burgers/assets/burger-principal.webp" alt="" loading="lazy">':'<img src="img/campana/facebook-2027.webp" alt="" loading="lazy" width="1122" height="1402">';
+      thumb.innerHTML=offer.id==='pdf'?'<img src="demos/ejemplos/burgers/assets/burger-principal.webp" alt="" loading="lazy">':offer.id==='carta'?'<img src="demos/ejemplos/chifa/assets/plato-00.webp" alt="" loading="lazy">':'<img src="img/campana/facebook-2027.webp" alt="" loading="lazy" width="1122" height="1402">';
     }
     const cta=el.querySelector('.btn.primary');
     if(cta){cta.href=whatsapp(offer);cta.target='_blank';cta.rel='noopener noreferrer';cta.textContent='Me interesa ↗';cta.setAttribute('aria-label','Consultar '+offer.name+' por WhatsApp');cta.dataset.mode='Pago único';}
