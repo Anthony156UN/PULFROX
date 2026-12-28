@@ -82,7 +82,7 @@ with sync_playwright() as p:
             assert page.locator("#motion").get_attribute("aria-pressed")=="true"
             page.locator('[data-to="0"]').click()
             page.locator('[data-step="1"]').click()
-            assert "burgers/index.html" in page.locator(".piece:visible").get_attribute("href")
+            assert "chifa/index.html" in page.locator(".piece:visible").get_attribute("href")
             assert page.locator(".piece").count()==4 and page.locator("[data-to]").count()==4
             assert "Cartas digitales" in page.locator(".piece:visible .scene-category").inner_text()
             page.locator('[data-step="1"]').click()
@@ -106,8 +106,10 @@ with sync_playwright() as p:
             assert page.locator('[data-format="desktop"]').is_visible()
             assert page.locator('[data-format="desktop"]').get_attribute("aria-pressed")=="true"
             assert "mobile" not in page.locator("#viewer").get_attribute("class")
-            assert "burgers/index.html" in page.locator("#viewer iframe").get_attribute("src")
-            assert page.locator(".work:visible a[href=\"demos/ejemplos/carta.html\"]").is_visible()
+            assert "chifa/index.html" in page.locator("#viewer iframe").get_attribute("src")
+            assert page.locator(".work:visible a[href=\"demos/ejemplos/chifa/index.html\"]").is_visible()
+            assert page.locator("[data-project]").count()==7
+            assert page.locator("a[href=\"demos/ejemplos/burgers/index.html\"]").count()==0
             page.locator('[data-project="6"]').click()
             assert "menu-web-qr.html" in page.locator("#viewer iframe").get_attribute("src")
             assert page.locator(".work:visible a[href=\"demos/ejemplos/menu-web-qr.html\"]").is_visible()
