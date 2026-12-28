@@ -67,8 +67,14 @@ with sync_playwright() as p:
             assert page.locator("#mode").input_value()=="Pago único"
             assert page.locator('#mode option[value="Plan mensual"], #mode option:has-text("Plan mensual")').last.is_disabled()
             assert "S/50" in page.locator("#quote-estimate").inner_text()
-            page.locator("#quote-pdf").select_option("double")
+            page.locator("#service").select_option("Menú interactivo con QR")
+            assert page.locator("#mode").input_value()=="Pago único"
+            assert page.locator('#mode option:has-text("Plan mensual")').is_disabled()
             assert "S/70" in page.locator("#quote-estimate").inner_text()
+            page.locator("#quote button[type=submit]").click()
+            assert "Menú interactivo con QR" in page.locator("#message").input_value()
+            assert "S/70" in unquote(page.locator("#send-wa").get_attribute("href"))
+            page.keyboard.press("Escape")
             page.locator("#quote button[type=reset]").click()
             page.wait_for_timeout(100)
             assert page.locator("#service").input_value()==""
@@ -102,6 +108,12 @@ with sync_playwright() as p:
             assert "mobile" not in page.locator("#viewer").get_attribute("class")
             assert "burgers/index.html" in page.locator("#viewer iframe").get_attribute("src")
             assert page.locator(".work:visible a[href=\"demos/ejemplos/carta.html\"]").is_visible()
+            page.locator('[data-project="6"]').click()
+            assert "menu-web-qr.html" in page.locator("#viewer iframe").get_attribute("src")
+            assert page.locator(".work:visible a[href=\"demos/ejemplos/menu-web-qr.html\"]").is_visible()
+            assert page.locator('[data-format="desktop"]').is_visible()
+            page.locator('[data-format="mobile"]').click()
+            assert "mobile" in page.locator("#viewer").get_attribute("class")
             assert not errors,(engine,width,errors)
             assert not bad,(engine,width,bad)
             results.append({"engine":engine,"width":width,"passed":True})
@@ -142,6 +154,28 @@ with sync_playwright() as p:
             qrpage.locator('[data-open="print"]').click()
             assert qrpage.locator("#print").is_visible()
             assert qrpage.locator("#print a").get_attribute("download")=="PULFROX_QR_IMPRIMIBLE_A4.pdf"
+            qrpage.locator("#print .close").click()
+            assert qrpage.locator(".more a[download]").count()==2
+            qrpage.close()
+        # The S/55 menu uses a different production website and separate QR files.
+        for width in (390,1440):
+            qrpage=browser.new_page(viewport={"width":width,"height":844})
+            # Keep local QA deterministic; the public menu has its own production smoke check.
+            qrpage.route("https://pulfrox-burgers.pages.dev/**", lambda route: route.fulfill(status=200, content_type="text/html", body="<html><body>Vista del menú web</body></html>"))
+            assert qrpage.goto(base+"/demos/ejemplos/menu-web-qr.html").ok
+            assert qrpage.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+            expected="https://pulfrox-burgers.pages.dev/"
+            assert qrpage.locator("a.cta").first.get_attribute("href")==expected
+            assert qrpage.locator(".phone iframe").get_attribute("src")==expected+"#hamburguesas"
+            qrpage.locator('[data-open="qr"]').click()
+            assert qrpage.locator("#qr").is_visible()
+            assert qrpage.locator("#qr img").evaluate("e=>e.complete && e.naturalWidth>0")
+            assert qrpage.locator("#qr a").get_attribute("download")=="PULFROX_QR_MENU_WEB.png"
+            qrpage.locator("#qr .close").click()
+            qrpage.locator('[data-open="print"]').click()
+            assert qrpage.locator("#print").is_visible()
+            assert qrpage.locator("#print img").evaluate("e=>e.complete && e.naturalWidth>0")
+            assert qrpage.locator("#print a").get_attribute("download")=="PULFROX_QR_MENU_WEB_IMPRIMIBLE_A4.pdf"
             qrpage.locator("#print .close").click()
             assert qrpage.locator(".more a[download]").count()==2
             qrpage.close()
@@ -218,8 +252,14 @@ with sync_playwright() as p:
             assert all(x in page.locator("#quote-estimate").inner_text() for x in ("S/50/mes","S/170","S/320"))
             page.locator("#service").select_option("Menú digital PDF con QR")
             assert "S/40" in page.locator("#quote-estimate").inner_text()
-            page.locator("#quote-pdf").select_option("double")
+            page.locator("#service").select_option("Menú interactivo con QR")
+            assert page.locator("#mode").input_value()=="Pago único"
             assert "S/55" in page.locator("#quote-estimate").inner_text()
+            page.locator("#quote button[type=submit]").click()
+            assert "Menú interactivo con QR" in page.locator("#message").input_value()
+            assert "S/55" in unquote(page.locator("#send-wa").get_attribute("href"))
+            assert "pulfrox@gmail.com" in unquote(page.locator("#send-gmail").get_attribute("href"))
+            page.keyboard.press("Escape")
             assert not errors,(engine,width,errors)
             assert not bad,(engine,width,bad)
             results.append({"engine":engine,"width":width,"campaign":True,"passed":True})
