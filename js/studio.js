@@ -87,7 +87,7 @@ function chooseProject(index,load=true){
  applyProjectFormat();
  if(load)preview();
 }
-chooseProject(0,false);
+chooseProject(Math.max(0,projectButtons.findIndex(b=>b.getAttribute("aria-pressed")==="true")),false);
 projectButtons.forEach((b,i)=>b.onclick=()=>chooseProject(i));
 formats.forEach(b=>b.onclick=()=>{
  if(mobileOnly())return;
