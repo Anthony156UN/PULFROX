@@ -75,7 +75,8 @@ function preview(){
  const f=document.createElement('iframe');
  f.tabIndex=-1;f.setAttribute('aria-hidden','true');
  f.title='Vista previa de '+one('h3',works[currentProject]).textContent;
- f.src=one('a',works[currentProject]).getAttribute('href')+'?vista=1';
+ const href=one('a',works[currentProject]).getAttribute('href');
+ f.src=href+'?vista=1'+(/\/menu-(?:web-)?qr\.html$/.test(href)?'&v=qrfit2':'');
  f.setAttribute('inert','');f.style.pointerEvents='none';
  viewer.replaceChildren(f);resizeFrame();hasPreview=true;
 }

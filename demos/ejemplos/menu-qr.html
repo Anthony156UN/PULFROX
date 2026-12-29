@@ -7,6 +7,35 @@
 .section-title{font-size:clamp(27px,4vw,43px);line-height:1.1;letter-spacing:-.045em;margin:0 0 24px}.section-title em{font-style:normal;color:#bd9aff}.demo-end{margin-top:22px;display:flex;justify-content:flex-end}.demo-end .cta{max-width:240px}
 html[data-preview] .top,html[data-preview] .section-title,html[data-preview] .demo-end{display:none}html[data-preview] .main{padding:0}html[data-preview] .feature{border:0;border-radius:0}html[data-preview] .visual{min-height:280px}html[data-preview] .copy{padding:16px}html[data-preview] .copy h2{font-size:24px}html[data-preview] .copy p{margin-bottom:10px}
 @media(max-width:740px){.demo-end .cta{width:100%;max-width:none}.section-title{margin-bottom:16px}}
+
+/* Portfolio embed: show the product, not a second marketing panel. */
+html[data-preview],html[data-preview] body{width:100%;height:100%;overflow:hidden}
+html[data-preview] #preview,html[data-preview] .main,html[data-preview] .feature{width:100%;height:100%;min-height:0;max-width:none;margin:0;padding:0}
+html[data-preview] .feature{display:block;border:0;border-radius:0}
+html[data-preview] .copy{display:none}
+html[data-preview] .visual{width:100%;height:100%;min-height:0;gap:clamp(22px,5vw,85px);padding:24px 24px 45px;align-items:center;justify-content:center}
+html[data-preview] .phone{width:min(32vw,47vh,390px);padding:10px;border-radius:30px;transform:none}
+html[data-preview] .phone img,html[data-preview] .phone-screen{border-radius:21px}
+html[data-preview] .stand{width:min(35vw,52vh,430px)}
+html[data-preview] .face .mark{font-size:clamp(13px,1.8vw,23px);padding:20px 8px 16px}
+html[data-preview] .face .mark img{width:clamp(31px,4vw,54px);height:clamp(31px,4vw,54px)}
+html[data-preview] .face .mark small{font-size:clamp(9px,1vw,14px)}
+html[data-preview] .face h2{font-size:clamp(17px,2vw,27px)}
+html[data-preview] .face footer{font-size:clamp(13px,1.6vw,22px);padding:16px 6px}
+html[data-preview] .visual-caption{font-size:clamp(12px,1.4vw,18px);bottom:18px;padding:0 12px}
+@media(max-width:740px){
+html[data-preview] .visual{flex-direction:column;gap:clamp(10px,2.2vh,20px);padding:14px 12px 32px}
+html[data-preview] .phone{width:min(57vw,28vh,224px);padding:6px;border-radius:20px}
+html[data-preview] .phone img,html[data-preview] .phone-screen{border-radius:14px}
+html[data-preview] .stand{width:min(52vw,25vh,205px)}
+html[data-preview] .face .mark{padding:8px 4px 6px;font-size:12px}
+html[data-preview] .face .mark img{width:26px;height:26px}
+html[data-preview] .face .mark small{font-size:8px}
+html[data-preview] .face h2{font-size:14px;margin-bottom:3px}
+html[data-preview] .face img.code{width:80%;margin-bottom:3px}
+html[data-preview] .face footer{font-size:11px;padding:7px 4px}
+html[data-preview] .visual-caption{font-size:11px;bottom:8px}
+}
 </style><script src="vista.js"></script></head><body><div id="preview" class="preview"><header class="top"><div class="wrap"><div class="brand"><img src="burgers/assets/logo.webp" alt="">PULFROX</div><a class="back" href="../../index.html#portafolio">Volver a PULFROX</a></div></header><main class="wrap main"><h1 class="section-title">Menú digital <em>PDF + QR</em></h1><article class="feature"><div class="visual" aria-label="Vista de la carta en un celular y soporte de mesa con código QR real"><div class="phone"><img src="qr-burgers/carta-preview.png" alt="Carta PDF PULFROX Burgers con tres hamburguesas y precios ficticios"></div><div class="stand"><div class="face"><div class="mark"><img src="burgers/assets/logo.webp" alt=""><span>PULFROX<small>BURGERS</small></span></div><h2>CARTA DE<br>HAMBURGUESAS</h2><img class="code" src="qr-burgers/PULFROX_QR_CARTA.png" alt="QR original de la carta"><footer>ESCANEA LA CARTA</footer></div></div><span class="visual-caption">Vista de la carta y soporte imprimible</span></div><div class="copy"><span class="kind">Menú digital PDF + QR</span><h2>PULFROX Burgers</h2><p>Tu carta en el celular de cada cliente. Escanea el código de la mesa o abre el menú directamente.</p><div class="buttons"><a class="cta" href="https://drive.google.com/file/d/1YxM5uBVhtOjgwUFRtvLgQGeKKJg-9ciV/view?usp=drivesdk" target="_blank" rel="noopener">Abrir menú PDF ↗</a><button class="secondary" data-open="qr">Ver QR en tamaño completo</button><button class="secondary" data-open="print">Ver plantilla imprimible A4</button></div><div class="more"><a href="qr-burgers/PULFROX_QR_CARTA.png" download="PULFROX_QR_CARTA.png">Descargar PNG</a><a href="qr-burgers/PULFROX_QR_CARTA.svg" download="PULFROX_QR_CARTA.svg">Descargar SVG</a></div><p class="note">Demostración ficticia. Precios ilustrativos, sin pedidos reales.</p></div></article><section class="demo-end"><a class="cta" href="../../index.html?servicio=Men%C3%BA%20digital%20PDF%20con%20QR#contacto">Cotizar este servicio</a></section></main></div>
 <dialog id="qr"><header><h2>Escanea la carta</h2><button class="close" aria-label="Cerrar">×</button></header><img src="qr-burgers/PULFROX_QR_CARTA.png" class="big-qr" alt="QR funcional original"><p>Escanéalo con otro celular o utiliza el botón Abrir menú en la vista principal.</p><a class="download" href="qr-burgers/PULFROX_QR_CARTA.png" download="PULFROX_QR_CARTA.png">Descargar QR PNG</a></dialog>
 <dialog id="print"><header><h2>Soporte de mesa · A4</h2><button class="close" aria-label="Cerrar">×</button></header><img class="sheet" src="qr-burgers/plantilla-preview.png" alt="Plantilla original con dos caras, base y pestaña de pegado"><p>Imprime una unidad al 100 % y prueba el escaneo antes de hacer copias.</p><a class="download" href="qr-burgers/PULFROX_QR_IMPRIMIBLE_A4.pdf" download="PULFROX_QR_IMPRIMIBLE_A4.pdf">Descargar plantilla PDF</a></dialog>
