@@ -88,3 +88,8 @@
 
 /* Chifa: use actual demo food rather than cropping the campaign poster. */
 .launch-thumb-carta img{inset:0;width:100%;height:100%;max-width:100%;object-fit:cover;transform:none;filter:none}.launch-card:hover .launch-thumb-carta img{transform:scale(1.04)}
+
+/* Keep infrastructure costs visible next to the advertised creation price. */
+.hosting-note{display:block;color:#d5c5ed;font-size:.79rem;font-weight:600;line-height:1.35}
+#launch-dialog .hosting-note{font-size:.73rem;color:#d5c5ed;line-height:1.35;margin:0 0 3px}
+@media(max-width:600px){.hosting-note{font-size:.76rem}#launch-dialog .hosting-note{font-size:.69rem}}
