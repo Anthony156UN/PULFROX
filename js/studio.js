@@ -55,13 +55,11 @@ stage.addEventListener('pointerleave',()=>setDepth());
 const serviceCards=all('[data-service-card]');
 const projectButtons=all('[data-project]'), works=all('.work'), formats=all('[data-format]'),viewer=one('#viewer');
 let currentProject=0,phone=false,preferredPhone=false,hasPreview=false;
-const mobileOnly=()=>one('a',works[currentProject]).getAttribute('href').endsWith('/menu-qr.html');
 function applyProjectFormat(){
- const onlyMobile=mobileOnly();
- phone=onlyMobile||preferredPhone;
+ phone=preferredPhone;
  viewer.classList.toggle('mobile',phone);
  formats.forEach(el=>{
-  el.hidden=onlyMobile&&el.dataset.format==='desktop';
+  el.hidden=false;
   el.setAttribute('aria-pressed',String(el.dataset.format===(phone?'mobile':'desktop')));
  });
  resizeFrame();
@@ -90,7 +88,6 @@ function chooseProject(index,load=true){
 chooseProject(Math.max(0,projectButtons.findIndex(b=>b.getAttribute("aria-pressed")==="true")),false);
 projectButtons.forEach((b,i)=>b.onclick=()=>chooseProject(i));
 formats.forEach(b=>b.onclick=()=>{
- if(mobileOnly())return;
  preferredPhone=b.dataset.format==='mobile';
  applyProjectFormat();
 });
