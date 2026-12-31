@@ -255,8 +255,8 @@ function pulfroxEstimate(s,m,pdf,count){
  }
  if(m==='Plan mensual')return 'Configuración y mensualidades a cotizar según alcance.';
  if(s==='Carta web interactiva')return 'Carta web: desde S/120 por creación; alojamiento y dominio aparte si los gestionamos.';
- if(s==='Catálogo digital'&&!count)return 'Catálogo digital: desde S/150 por creación hasta 10 productos. Confirma la cantidad aproximada para ajustar la cotización; alojamiento y dominio según modalidad.';
- if(s==='Catálogo digital')return Number(count)>10?'Más de 10 productos: requiere cotización personalizada; el precio base es S/150 hasta 10 productos.':'Catálogo digital: desde S/150 por creación hasta 10 productos; alojamiento y dominio aparte si los gestionamos.';
+ if(s==='Catálogo digital'&&!count)return 'Catálogo digital: desde S/250 por creación hasta 10 productos. Confirma la cantidad aproximada para ajustar la cotización; alojamiento y dominio según modalidad.';
+ if(s==='Catálogo digital')return Number(count)>10?'Más de 10 productos: requiere cotización personalizada; el precio base es S/250 hasta 10 productos.':'Catálogo digital: desde S/250 por creación hasta 10 productos; alojamiento y dominio aparte si los gestionamos.';
  if(s==='Página web empresarial')return 'Web empresarial: desde S/300 por creación, según secciones; alojamiento y dominio aparte si los gestionamos.';
  return 'Servicio a cotizar según alcance.';
 }

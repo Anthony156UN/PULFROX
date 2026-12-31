@@ -16,7 +16,7 @@
     {id:'pdf', name:'Menú interactivo + QR', old:'S/70', price:'S/55', img:'foto-34110265.webp', desc:'Carta web sencilla con categorías y QR estático.', service:6},
     {id:'carta', name:'Carta digital web', old:'Desde S/120', price:'Desde S/90', img:'foto-34110265.webp', desc:'Carta completa, buscador y filtros. Carrito avanzado a cotizar.', service:2},
     {id:'landing', name:'Landing page', old:'Desde S/200', price:'Desde S/120', img:'foto-3747073.webp', desc:'Presentación y contacto comercial.', service:0},
-    {id:'catalogo', name:'Catálogo web', old:'Desde S/150', price:'Desde S/120', img:'foto-7960485.webp', desc:'Hasta 10 productos.', service:3}
+    {id:'catalogo', name:'Catálogo web', old:'Desde S/250', price:'Desde S/180', img:'foto-7960485.webp', desc:'Hasta 10 productos.', service:3}
   ];
   const find = id => offers.find(x => x.id === id);
   const whatsapp = offer => 'https://wa.me/' + config.wa + '?text=' + encodeURIComponent(
@@ -28,7 +28,7 @@
     if (s === 'Menú interactivo con QR') return 'Oferta: S/55 (antes S/70) · menú web sencillo con categorías y QR estático. Pago único por diseño; alojamiento gratuito sujeto a las condiciones del proveedor.' + note;
     if (s === 'Página web básica') return 'Oferta: landing básica desde S/120 (antes desde S/200). Pago único por diseño; dominio y hosting aparte.' + note;
     if (s === 'Carta web interactiva') return 'Oferta: carta digital web desde S/90 (antes desde S/120). Pago único por diseño; dominio y hosting aparte.' + note;
-    if (s === 'Catálogo digital') return Number(count)>10 ? 'Más de 10 productos: cotización personalizada. La oferta desde S/120 aplica al catálogo básico de hasta 10 productos.' : 'Oferta: catálogo web desde S/120 (antes desde S/150) hasta 10 productos. Pago único por diseño; dominio y hosting aparte.' + note;
+    if (s === 'Catálogo digital') return Number(count)>10 ? 'Más de 10 productos: cotización personalizada. La oferta desde S/180 aplica al catálogo básico de hasta 10 productos.' : 'Oferta: catálogo web desde S/180 (antes desde S/250) hasta 10 productos. Pago único por diseño; dominio y hosting aparte.' + note;
     return null;
   };
   window.pulfroxLaunch = {active,estimate};
@@ -74,7 +74,7 @@
   [...document.querySelectorAll('#preguntas details')].forEach(d=>{
     const title=d.querySelector('summary')?.textContent||'';
     const p=d.querySelector('p');if(!p)return;
-    if(title.includes('¿Cuánto cuesta mi web?'))p.textContent='Oferta de lanzamiento: menú PDF + QR S/40 (antes S/50), menú interactivo + QR S/55 (antes S/70), carta web desde S/90 (antes desde S/120), catálogo web desde S/120 hasta 10 productos (antes desde S/150), landing desde S/120 (antes desde S/200). Web empresarial desde S/300 sin descuento. Los precios desde se confirman según alcance. Alojamiento gratuito del menú interactivo sujeto a condiciones del proveedor; hosting y dominio aparte en los demás servicios web de pago único.';
+    if(title.includes('¿Cuánto cuesta mi web?'))p.textContent='Oferta de lanzamiento: menú PDF + QR S/40 (antes S/50), menú interactivo + QR S/55 (antes S/70), carta web desde S/90 (antes desde S/120), catálogo web desde S/180 hasta 10 productos (antes desde S/250), landing desde S/120 (antes desde S/200). Web empresarial desde S/300 sin descuento. Los precios desde se confirman según alcance. Alojamiento gratuito del menú interactivo sujeto a condiciones del proveedor; hosting y dominio aparte en los demás servicios web de pago único.';
     if(title.includes('¿El adelanto y el pago inicial son lo mismo?'))p.textContent='En pago único promocional se acuerdan adelanto y saldo antes de contratar. El adelanto se descuenta del precio total. Plan mensual: S/120 de configuración + S/50 por mes. Primer pago S/170, mínimo 4 mensualidades (S/320). Primer año S/720; segundo S/600 si se mantiene alcance y tarifa.';
   });
 })();
